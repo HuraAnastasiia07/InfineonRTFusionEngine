@@ -1,0 +1,93 @@
+InfineonRTFusionEngine/
+├── CMakeLists.txt
+├── README.md
+├── .gitignore
+│
+├── include/
+│   ├── core/
+│   │   ├── Engine.h                      # Главный оркестратор
+│   │   ├── CoreManager.h                 # Управление "ядрами" (потоками)
+│   │   ├── Watchdog.h                    # Сторожевой таймер
+│   │   ├── StateMachine.h                # Конечный автомат системы
+│   │   └── FaultInjector.h               # Система внесения ошибок
+│   │
+│   ├── communication/
+│   │   ├── E2E_Protocol.h                # End-to-End защита (CRC + Sequence)
+│   │   ├── MessageQueue.h                # Приоритетная очередь сообщений
+│   │   └── DataBus.h                     # Шина данных между ядрами
+│   │
+│   ├── hal/
+│   │   ├── sensors/
+│   │   │   ├── SensorBase.h              # Абстрактный сенсор
+│   │   │   ├── IMU_MPU6050.h             # Симуляция акселерометра + гироскопа
+│   │   │   ├── TemperatureSensor.h       # Симуляция термистора
+│   │   │   ├── RadarSensor.h             # Симуляция радара (дальность + скорость)
+│   │   │   └── SensorFusion.h            # Калман-фильтр и слияние данных
+│   │   │
+│   │   ├── actuators/
+│   │   │   ├── MotorDriver.h             # Управление моторами (PID)
+│   │   │   ├── LEDMatrix.h               # Матрица 8x8 для отображения статуса
+│   │   │   └── BuzzerControl.h           # Аудио-сигнализация
+│   │   │
+│   │   └── memory/
+│   │       ├── FlashEmulator.h           # Эмуляция энергонезависимой памяти
+│   │       └── EEPROM_Simulator.h        # Хранение калибровок
+│   │
+│   ├── safety/
+│   │   ├── SafetyMonitor.h               # Мониторинг критических параметров
+│   │   ├── DiagnosticManager.h           # Сбор и анализ ошибок
+│   │   └── HeartbeatMonitor.h            # Мониторинг жизнеспособности задач
+│   │
+│   └── tasks/
+│       ├── TaskConfig.h                  # Конфигурация всех задач (периоды, приоритеты)
+│       ├── Core0_SafetyTask.h            # Ядро 0: Безопасность и диагностика
+│       ├── Core1_SensorTask.h            # Ядро 1: Сбор данных с сенсоров (1 кГц)
+│       ├── Core2_ControlTask.h           # Ядро 2: Управление (PID, логика) (500 Гц)
+│       ├── Core3_CommunicationTask.h     # Ядро 3: Обмен с внешним миром (100 Гц)
+│       └── IdleTask.h                    # Фоновые задачи (калибровка, логи)
+│
+├── src/
+│   ├── main.cpp
+│   ├── core/
+│   │   ├── Engine.cpp
+│   │   ├── CoreManager.cpp
+│   │   ├── Watchdog.cpp
+│   │   ├── StateMachine.cpp
+│   │   └── FaultInjector.cpp
+│   │
+│   ├── communication/
+│   │   ├── E2E_Protocol.cpp
+│   │   ├── MessageQueue.cpp
+│   │   └── DataBus.cpp
+│   │
+│   ├── hal/
+│   │   ├── sensors/
+│   │   │   ├── IMU_MPU6050.cpp
+│   │   │   ├── TemperatureSensor.cpp
+│   │   │   ├── RadarSensor.cpp
+│   │   │   └── SensorFusion.cpp
+│   │   │
+│   │   ├── actuators/
+│   │   │   ├── MotorDriver.cpp
+│   │   │   ├── LEDMatrix.cpp
+│   │   │   └── BuzzerControl.cpp
+│   │   │
+│   │   └── memory/
+│   │       ├── FlashEmulator.cpp
+│   │       └── EEPROM_Simulator.cpp
+│   │
+│   ├── safety/
+│   │   ├── SafetyMonitor.cpp
+│   │   ├── DiagnosticManager.cpp
+│   │   └── HeartbeatMonitor.cpp
+│   │
+│   └── tasks/
+│       ├── Core0_SafetyTask.cpp
+│       ├── Core1_SensorTask.cpp
+│       ├── Core2_ControlTask.cpp
+│       ├── Core3_CommunicationTask.cpp
+│       └── IdleTask.cpp
+│
+└── config/
+    ├── system_config.json               # Параметры системы (загружаются при старте)
+    └── calibration_data.bin             # Калибровки сенсоров (симуляция)
